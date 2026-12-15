@@ -1,4 +1,7 @@
-<a class="site-title" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+<a class="site-title" href="{{ site.Home.RelPermalink }}">
+  <img class="site-logo" src="{{ "images/logo.jpg" | relURL }}" alt="" width="24" height="24">
+  <span>{{ site.Title }}</span>
+</a>
 <div class="header-actions">
   {{ if not .IsHome }}
     <a class="back-link" href="{{ site.Home.RelPermalink }}">← Home</a>
