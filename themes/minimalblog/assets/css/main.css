@@ -228,7 +228,7 @@ a:hover {
   font-family: "LM Roman 10", "Latin Modern Roman", Georgia, serif;
   font-size: 1.05em;
   color: var(--link);
-  text-decoration-color: var(--link);
+  text-decoration-color: #0000EE;
   text-underline-offset: 0.22em;
   text-decoration-thickness: 1.5px;
 }
