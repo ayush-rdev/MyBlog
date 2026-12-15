@@ -3,7 +3,6 @@ title = "Reading"
 url = "/reading.html"
 description = "Books, papers & notes"
 +++
-
 ### Currently Reading
 - **Zero to one by Blake Masters and Peter Thiel**
 
