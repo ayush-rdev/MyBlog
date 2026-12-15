@@ -1,6 +1,6 @@
 /* ==========================================================================
    minimalblog — Cream Light & AMOLED Dark
-   Stack: Newsreader (headings) + Literata (body) + LM Roman 10 (links) + JetBrains Mono (code/dates) + KaTeX (math)
+   Stack: Newsreader (headings) + Literata (body) + LM Roman 10 (links) + JetBrains Mono (meta/code) + KaTeX (math)
    ========================================================================== */
 
 @font-face {
@@ -35,37 +35,35 @@
   font-display: swap;
 }
 
-/* --- 1. Theme Colors & Typography Tokens --- */
+/* --- 1. Theme Tokens --- */
 
-/* Cream White (Default Light) */
 :root {
   --bg: #f8f4ec;
   --surface: #f1ebde;
   --text: #1c1a17;
   --muted: #665f57;
-  --rule: #dcd4c5;
-  --link: #0000EE;       /* Classic web blue on cream paper */
-  --link-hover: #003380; /* Darker blue feedback on hover/active */
+  --rule: rgba(28, 26, 23, 0.12);
+  --link: #0000EE;
+  --link-hover: #003380;
 
   --font-heading: "Newsreader", Georgia, serif;
   --font-body: "Literata", Georgia, serif;
+  --font-link: "LM Roman 10", "Latin Modern Roman", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --body-size: 1.06rem;
+  --body-size: 1.0625rem; /* 17px */
   --line-height: 1.62;
-  --tracking: 0em;
   color-scheme: light;
 }
 
-/* Minimal Dark AMOLED */
 [data-theme="dark"] {
   --bg: #000000;
   --surface: #0d0d0c;
-  --text: #f0ece3;       /* Warm crisp white: high contrast without OLED halation */
-  --muted: #b0aba0;      /* High-contrast muted gray for dates & labels */
-  --rule: #262624;
-  --link: #8AB4F8;       /* Crisp soft blue on AMOLED black */
-  --link-hover: #66B2FF; /* Vivid blue feedback on hover/active */
+  --text: #f0ece3;
+  --muted: #b0aba0;
+  --rule: rgba(240, 236, 227, 0.14);
+  --link: #8AB4F8;
+  --link-hover: #66B2FF;
 
   color-scheme: dark;
 }
@@ -83,13 +81,12 @@ html {
 
 body {
   margin: 0;
-  padding: 2.5rem 1.35rem 4rem;
+  padding: 2.5rem 1.5rem 4rem;
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
   font-size: var(--body-size);
   line-height: var(--line-height);
-  letter-spacing: var(--tracking);
   font-optical-sizing: auto;
   font-kerning: normal;
   text-rendering: optimizeLegibility;
@@ -105,21 +102,21 @@ main,
   margin-right: auto;
 }
 
-/* --- 3. Header & Sun/Moon Theme Switcher --- */
+/* --- 3. Header & Theme Toggle --- */
 .site-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
   margin-bottom: 2rem;
-  padding-bottom: 0.8rem;
+  padding-bottom: 0.75rem;
   border-bottom: 1px solid var(--rule);
 }
 
 .site-title {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
   font-family: var(--font-heading);
   font-size: 1.25rem;
   font-weight: 500;
@@ -132,7 +129,7 @@ main,
   height: 24px;
   margin: 0;
   border: 1px solid var(--rule);
-  border-radius: 3px;
+  border-radius: 4px;
   object-fit: cover;
   flex-shrink: 0;
 }
@@ -145,7 +142,7 @@ main,
 
 .back-link {
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 
@@ -155,9 +152,11 @@ main,
   justify-content: center;
   background: none;
   border: none;
+  border-radius: 4px;
   padding: 0.25rem;
   color: var(--muted);
   cursor: pointer;
+  transition: color 0.12s ease-out;
 }
 
 .theme-toggle:hover {
@@ -165,51 +164,53 @@ main,
 }
 
 .theme-toggle svg {
-  width: 17px;
-  height: 17px;
+  width: 16px;
+  height: 16px;
 }
 
-/* Show Moon in Light mode, Sun in Dark mode */
 .theme-toggle .icon-sun { display: none; }
 .theme-toggle .icon-moon { display: block; }
 [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
 [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
-/* --- 4. Headings, Prose & Links --- */
+/* --- 4. Typography, Links & Focus --- */
 h1, h2, h3, h4 {
   font-family: var(--font-heading);
   font-weight: 500;
   font-optical-sizing: auto;
   line-height: 1.25;
-  letter-spacing: -0.015em;
-  margin: 1.85rem 0 0.65rem;
+  margin: 1.75rem 0 0.5rem;
 }
 
 h1 {
-  font-size: 1.7rem;
+  font-size: 1.75rem;
+  letter-spacing: -0.015em;
   margin-top: 0;
 }
 
 h2 {
-  font-size: 1.32rem;
+  font-size: 1.3125rem;
 }
 
 h3 {
-  font-size: 1.12rem;
-  font-style: italic;
+  font-size: 1.125rem;
+}
+
+strong, b {
+  font-weight: 600;
 }
 
 p {
-  margin: 0 0 1.05rem;
+  margin: 0 0 1rem;
 }
 
 ul, ol {
-  margin: 0 0 1.15rem;
-  padding-left: 1.35rem;
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
 }
 
 li {
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.25rem;
 }
 
 a {
@@ -218,21 +219,36 @@ a {
   text-decoration-color: var(--rule);
   text-underline-offset: 0.22em;
   text-decoration-thickness: 1px;
+  transition: color 0.12s ease-out, text-decoration-color 0.12s ease-out;
 }
 
 a:hover {
   text-decoration-color: var(--text);
 }
 
-/* Inline links inside posts, About Me, Reading & Projects */
+a:focus-visible,
+button:focus-visible {
+  outline: 1.5px solid var(--link);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Inline prose links */
 .article-body a,
 .about-body a {
-  font-family: "LM Roman 10", "Latin Modern Roman", Georgia, serif;
+  font-family: var(--font-link);
   font-size: 1.05em;
   color: var(--link);
   text-decoration-color: var(--link);
   text-underline-offset: 0.22em;
   text-decoration-thickness: 1.5px;
+}
+
+.article-body a strong,
+strong .article-body a,
+.about-body a strong,
+strong .about-body a {
+  font-weight: 700;
 }
 
 .article-body a:hover,
@@ -244,29 +260,28 @@ a:hover {
 }
 
 blockquote {
-  margin: 1.5rem 0;
-  padding: 0.15rem 0 0.15rem 1.15rem;
+  margin: 1.25rem 0;
+  padding: 0.125rem 0 0.125rem 1rem;
   border-left: 2px solid var(--rule);
   color: var(--muted);
-  font-style: italic;
 }
 
 hr,
 .section-rule {
   border: none;
   border-top: 1px solid var(--rule);
-  margin: 1.45rem 0;
+  margin: 1.5rem 0;
 }
 
-/* --- 5. Home: About Me, Plain Links (Reading & Projects), Post List --- */
+/* --- 5. Home: About, Quick Links & Post List --- */
 .about-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 0.65rem;
-  margin-bottom: 0.85rem;
+  gap: 0.25rem 0.5rem;
+  margin-bottom: 0.75rem;
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 0.84rem;
+  font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -278,9 +293,9 @@ hr,
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.4rem 0.85rem;
+  gap: 0.25rem 0.75rem;
   font-family: var(--font-heading);
-  font-size: 1.12rem;
+  font-size: 1.125rem;
 }
 
 .quick-links .sep {
@@ -288,13 +303,11 @@ hr,
 }
 
 .section-label {
-  margin: 0 0 1rem;
+  margin: 0 0 0.75rem;
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.8125rem;
   font-weight: 400;
-  text-transform: lowercase;
-  letter-spacing: 0.03em;
 }
 
 .post-list {
@@ -305,33 +318,33 @@ hr,
 
 .post-list li {
   display: flex;
-  gap: 1.35rem;
+  gap: 1.25rem;
   align-items: baseline;
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.75rem;
 }
 
 .post-date {
   flex-shrink: 0;
-  width: 7.4rem;
+  width: 7.25rem;
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
 }
 
-/* --- 6. Single Post / Page Header & Flow --- */
+/* --- 6. Page Header & Article Flow --- */
 .page-header {
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
 }
 
 .page-header h1 {
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.25rem;
 }
 
 .page-meta {
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 0.84rem;
+  font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -348,17 +361,17 @@ pre {
 }
 
 code {
-  padding: 0.12em 0.35em;
-  border-radius: 3px;
+  padding: 0.125rem 0.375rem;
+  border-radius: 4px;
 }
 
 pre {
-  margin: 1.5rem 0;
-  padding: 0.95rem 1.1rem;
+  margin: 1.25rem 0;
+  padding: 1rem;
   border: 1px solid var(--rule);
   border-radius: 4px;
   overflow-x: auto;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
 pre code {
@@ -370,12 +383,13 @@ pre code {
 table {
   width: 100%;
   border-collapse: collapse;
-  margin: 1.75rem 0;
-  font-size: 0.95rem;
+  margin: 1.5rem 0;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
 }
 
 th, td {
-  padding: 0.5rem 0.65rem;
+  padding: 0.5rem 0.75rem;
   border-bottom: 1px solid var(--rule);
   text-align: left;
 }
@@ -385,38 +399,37 @@ th {
   font-weight: 500;
 }
 
-/* KaTeX Math */
 .katex {
-  font-size: 1.04em;
+  font-size: 1.03em;
   font-weight: 400;
   color: inherit;
 }
 
 [data-theme="dark"] .katex {
   font-weight: 400;
-  color: #e2e8f0;       /* Slightly softened brightness prevents OLED halation on thin symbols */
+  color: #e2e8f0;
 }
 
 .katex-display {
-  margin: 1.5rem 0;
+  margin: 1.25rem 0;
   padding: 0.25rem 0;
   overflow-x: auto;
   overflow-y: hidden;
 }
 
-/* --- 8. Intelligent Media Placement --- */
+/* --- 8. Media Placement --- */
 img,
 video {
   display: block;
   max-width: 100%;
   height: auto;
-  margin: 1.75rem auto;
+  margin: 1.5rem auto;
   border: 1px solid var(--rule);
-  border-radius: 3px;
+  border-radius: 4px;
 }
 
 figure {
-  margin: 2rem 0;
+  margin: 1.75rem 0;
 }
 
 figure img,
@@ -425,39 +438,38 @@ figure video {
 }
 
 figcaption {
-  margin-top: 0.55rem;
+  margin-top: 0.5rem;
   text-align: center;
   color: var(--muted);
-  font-size: 0.88rem;
-  font-style: italic;
+  font-size: 0.875rem;
 }
 
 figure.media-left {
   float: left;
   max-width: 44%;
-  margin: 0.35rem 1.5rem 1rem 0;
+  margin: 0.25rem 1.5rem 1rem 0;
 }
 
 figure.media-right {
   float: right;
   max-width: 44%;
-  margin: 0.35rem 0 1rem 1.5rem;
+  margin: 0.25rem 0 1rem 1.5rem;
 }
 
 figure.media-wide {
-  width: min(74ch, 92vw);
+  width: min(72ch, 92vw);
   margin-left: 50%;
   transform: translateX(-50%);
 }
 
 /* --- 9. Footer --- */
 .site-footer {
-  margin-top: 3.25rem;
-  padding-top: 1.1rem;
+  margin-top: 3rem;
+  padding-top: 1rem;
   border-top: 1px solid var(--rule);
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
@@ -467,22 +479,22 @@ figure.media-wide {
 /* --- 10. Mobile & Small Screens --- */
 @media (max-width: 600px) {
   body {
-    padding: 1.75rem 1.1rem 3.5rem;
+    padding: 1.75rem 1.25rem 3.5rem;
     font-size: 1rem;
     line-height: 1.58;
   }
 
   .site-header {
-    margin-bottom: 1.65rem;
+    margin-bottom: 1.5rem;
   }
 
   .theme-toggle {
-    padding: 0.35rem;
+    padding: 0.5rem;
   }
 
   .post-list li {
     flex-direction: column;
-    gap: 0.1rem;
+    gap: 0.125rem;
     margin-bottom: 1rem;
   }
 
@@ -490,7 +502,7 @@ figure.media-wide {
   figure.media-right {
     float: none;
     max-width: 100%;
-    margin: 1.75rem 0;
+    margin: 1.5rem 0;
   }
 
   figure.media-wide {
