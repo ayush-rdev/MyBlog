@@ -1,4 +1,4 @@
-baseURL = 'https://example.org/'
+baseURL = 'https://ayush-rdev.github.io/MyBlog/'
 locale = 'en-us'
 title = 'Ayush'
 theme = 'minimalblog'

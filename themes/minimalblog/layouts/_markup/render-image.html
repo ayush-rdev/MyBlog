@@ -12,6 +12,10 @@
 {{- end -}}
 {{- with .Page.Resources.GetMatch $src -}}
   {{- $src = .RelPermalink -}}
+{{- else -}}
+  {{- if and (strings.HasPrefix $src "/") (not (strings.HasPrefix $src "//")) -}}
+    {{- $src = strings.TrimPrefix "/" $src | relURL -}}
+  {{- end -}}
 {{- end -}}
 {{- if or .Title $class -}}
 <figure{{ with $class }} class="{{ . }}"{{ end }}>

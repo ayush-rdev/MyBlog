@@ -1,7 +1,7 @@
-<a class="site-title" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+<a class="site-title" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
 <div class="header-actions">
   {{ if not .IsHome }}
-    <a class="back-link" href="{{ "/" | relURL }}">← Home</a>
+    <a class="back-link" href="{{ site.Home.RelPermalink }}">← Home</a>
   {{ end }}
   <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme" title="Switch theme">
     <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
