@@ -44,7 +44,8 @@
   --text: #1c1a17;
   --muted: #665f57;
   --rule: #dcd4c5;
-  --link: #1b6b45;       /* Deep forest green on cream paper */
+  --link: #0000EE;       /* Classic web blue on cream paper */
+  --link-hover: #003380; /* Darker blue feedback on hover/active */
 
   --font-heading: "Newsreader", Georgia, serif;
   --font-body: "Literata", Georgia, serif;
@@ -63,7 +64,8 @@
   --text: #f0ece3;       /* Warm crisp white: high contrast without OLED halation */
   --muted: #b0aba0;      /* High-contrast muted gray for dates & labels */
   --rule: #262624;
-  --link: #58b982;       /* Calm sage-emerald green on AMOLED black */
+  --link: #8AB4F8;       /* Crisp soft blue on AMOLED black */
+  --link-hover: #66B2FF; /* Vivid blue feedback on hover/active */
 
   color-scheme: dark;
 }
@@ -228,14 +230,17 @@ a:hover {
   font-family: "LM Roman 10", "Latin Modern Roman", Georgia, serif;
   font-size: 1.05em;
   color: var(--link);
-  text-decoration-color: #0000EE;
+  text-decoration-color: var(--link);
   text-underline-offset: 0.22em;
   text-decoration-thickness: 1.5px;
 }
 
 .article-body a:hover,
-.about-body a:hover {
-  opacity: 0.8;
+.article-body a:active,
+.about-body a:hover,
+.about-body a:active {
+  color: var(--link-hover);
+  text-decoration-color: var(--link-hover);
 }
 
 blockquote {
