@@ -1,0 +1,25 @@
+{{- $src := .Destination -}}
+{{- $class := "" -}}
+{{- if strings.HasSuffix $src "#left" -}}
+  {{- $class = "media-left" -}}
+  {{- $src = strings.TrimSuffix "#left" $src -}}
+{{- else if strings.HasSuffix $src "#right" -}}
+  {{- $class = "media-right" -}}
+  {{- $src = strings.TrimSuffix "#right" $src -}}
+{{- else if strings.HasSuffix $src "#wide" -}}
+  {{- $class = "media-wide" -}}
+  {{- $src = strings.TrimSuffix "#wide" $src -}}
+{{- end -}}
+{{- with .Page.Resources.GetMatch $src -}}
+  {{- $src = .RelPermalink -}}
+{{- end -}}
+{{- if or .Title $class -}}
+<figure{{ with $class }} class="{{ . }}"{{ end }}>
+  <img src="{{ $src | safeURL }}" alt="{{ .Text }}" loading="lazy" decoding="async">
+  {{- with .Title }}
+  <figcaption>{{ . }}</figcaption>
+  {{- end }}
+</figure>
+{{- else -}}
+<img src="{{ $src | safeURL }}" alt="{{ .Text }}" loading="lazy" decoding="async">
+{{- end -}}

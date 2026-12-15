@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale | default "en-us" }}" dir="{{ or site.Language.Direction "ltr" }}">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body>
+  <header class="site-header">
+    {{ partial "header.html" . }}
+  </header>
+
+  <main>
+    {{ block "main" . }}{{ end }}
+  </main>
+
+  <footer class="site-footer">
+    {{ partial "footer.html" . }}
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("theme-toggle");
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+
+      function setTheme(dark) {
+        if (dark) root.setAttribute("data-theme", "dark");
+        else root.removeAttribute("data-theme");
+      }
+
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var nextDark = root.getAttribute("data-theme") !== "dark";
+          setTheme(nextDark);
+          localStorage.setItem("theme", nextDark ? "dark" : "light");
+        });
+      }
+
+      // Live-sync with OS theme changes if user hasn't manually overridden it
+      mq.addEventListener("change", function (e) {
+        if (!localStorage.getItem("theme")) setTheme(e.matches);
+      });
+
+      // Live IST clock on home page
+      var istEl = document.getElementById("ist-time");
+      if (istEl && window.Intl) {
+        var fmt = new Intl.DateTimeFormat("en-IN", {
+          timeZone: "Asia/Kolkata",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: true
+        });
+        function updateTime() {
+          istEl.textContent = fmt.format(new Date()) + " IST (GMT +5:30)";
+        }
+        updateTime();
+        setInterval(updateTime, 30000);
+      }
+    })();
+  </script>
+</body>
+</html>

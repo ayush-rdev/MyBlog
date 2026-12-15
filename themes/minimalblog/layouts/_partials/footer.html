@@ -1,0 +1,4 @@
+<span>© {{ now.Year }} {{ site.Params.author.name | default site.Title }}</span>
+{{ with site.Params.author.email }}
+  <a href="mailto:{{ . }}">{{ . }}</a>
+{{ end }}

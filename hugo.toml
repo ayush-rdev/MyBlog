@@ -1,0 +1,24 @@
+baseURL = 'https://example.org/'
+locale = 'en-us'
+title = 'Ayush'
+theme = 'minimalblog'
+
+[params]
+  timezone = 'GMT +5:30 / IST'
+  copyright = 'Ayush'
+
+[params.author]
+  name = 'Ayush'
+  email = 'Ayushr.in@proton.me'
+
+# Enables LaTeX math ($...$, $$...$$) and raw HTML (e.g. <video>) inside Markdown posts
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+    [markup.goldmark.extensions]
+      [markup.goldmark.extensions.passthrough]
+        enable = true
+        [markup.goldmark.extensions.passthrough.delimiters]
+          block = [['\[', '\]'], ['$$', '$$']]
+          inline = [['\(', '\)'], ['$', '$']]

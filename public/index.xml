@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Home on Ayush</title>
+		<link>http://localhost:1313/</link>
+		<description>Recent content in Home on Ayush</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+			<managingEditor>Ayushr.in@proton.me (Ayush)</managingEditor>
+		
+		
+			<webMaster>Ayushr.in@proton.me (Ayush)</webMaster>
+		
+		
+		
+			<atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Projects</title>
+				<link>http://localhost:1313/projects.html</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><author>Ayushr.in@proton.me (Ayush)</author>
+				<guid>http://localhost:1313/projects.html</guid>
+				<description>&lt;p&gt;A short list of ongoing projects and experiments.&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;&lt;a href=&#34;https://gitapath-theta.vercel.app/&#34;&gt;Gitapath&lt;/a&gt;&lt;/strong&gt; — GitaPath is a website for learning the Bhagavad Gita. It offers word meanings, commentaries, study progress, daily streaks, and a leaderboard.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;&lt;a href=&#34;https://github.com/ayush-rdev/monolith-notes/releases/tag/v2.7.0&#34;&gt;MonoLith&lt;/a&gt;&lt;/strong&gt; — private, easy to use app for writing and organizing notes on Android. Your notes are saved as simple Markdown files on your device, rather than being locked inside a paid app or account. It also shows how your notes connect as a visual knowledge graph and can search them locally using built-in AI retrieval. There are no subscriptions or ads, and you can sync through Google Drive, WebDAV, or encrypted cloud storage..&lt;/li&gt;&#xA;&lt;/ul&gt;</description>
+			</item>
+			<item>
+				<title>Reading</title>
+				<link>http://localhost:1313/reading.html</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><author>Ayushr.in@proton.me (Ayush)</author>
+				<guid>http://localhost:1313/reading.html</guid>
+				<description>&lt;p&gt;Reading&lt;/p&gt;&#xA;&lt;h3 id=&#34;currently-reading&#34;&gt;Currently Reading&lt;/h3&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;Zero to one by Blake Masters and Peter Thiel&lt;/strong&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h3 id=&#34;finished&#34;&gt;Finished&lt;/h3&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;The Subtle Art of Not Giving a F#ck by Mark Manson&lt;/strong&gt; — 5/5&lt;/li&gt;&#xA;&lt;/ul&gt;</description>
+			</item>
+	</channel>
+</rss>

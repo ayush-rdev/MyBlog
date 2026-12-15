@@ -1,0 +1,43 @@
+{{ define "main" }}
+  <section class="about" aria-label="About me">
+    <div class="about-meta">
+      <span>{{ site.Params.author.name | default "Ayush" }}</span>
+      <span aria-hidden="true">·</span>
+      <span id="ist-time">{{ site.Params.timezone | default "GMT +5:30 / IST" }}</span>
+    </div>
+    <div class="about-body">
+      {{ .Content }}
+    </div>
+  </section>
+
+  <hr class="section-rule">
+
+  <nav class="quick-links" aria-label="Reading and Projects">
+    {{ with site.GetPage "/reading" }}
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{ end }}
+    <span class="sep" aria-hidden="true">·</span>
+    {{ with site.GetPage "/projects" }}
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{ end }}
+  </nav>
+
+  <hr class="section-rule">
+
+  <section aria-label="Blog posts">
+    <h2 class="section-label">Writing</h2>
+    <ul class="post-list">
+      {{ $posts := where site.RegularPages.ByDate.Reverse "Section" "in" (slice "posts" "post") }}
+      {{ range $posts }}
+        <li>
+          <time class="post-date" datetime="{{ .Date.Format "2006-01-02" }}">
+            {{ .Date.Format "Jan 02, 2006" }}
+          </time>
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </li>
+      {{ else }}
+        <li class="page-meta">No posts yet.</li>
+      {{ end }}
+    </ul>
+  </section>
+{{ end }}
