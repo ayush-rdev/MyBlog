@@ -32,10 +32,11 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
-      - name: Setup Hugo
-        uses: actions/setup-hugo@v3
-        with:
-          hugo-version: ${{ env.HUGO_VERSION }}
+      - name: Install Hugo
+        run: |
+          wget -qO ${{ runner.temp }}/hugo.deb "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.deb"
+          sudo dpkg -i ${{ runner.temp }}/hugo.deb
+          hugo version
 
       - name: Build with Hugo
         env:
