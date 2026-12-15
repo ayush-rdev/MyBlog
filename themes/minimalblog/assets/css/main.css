@@ -50,8 +50,8 @@
   --font-body: "Literata", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --body-size: 1.08rem;
-  --line-height: 1.7;
+  --body-size: 1.06rem;
+  --line-height: 1.62;
   --tracking: 0em;
   color-scheme: light;
 }
@@ -60,13 +60,11 @@
 [data-theme="dark"] {
   --bg: #000000;
   --surface: #0d0d0c;
-  --text: #f5f3ee;       /* Bright, crisp warm white on AMOLED black */
+  --text: #f0ece3;       /* Warm crisp white: high contrast without OLED halation */
   --muted: #b0aba0;      /* High-contrast muted gray for dates & labels */
   --rule: #262624;
   --link: #58b982;       /* Calm sage-emerald green on AMOLED black */
 
-  --line-height: 1.72;
-  --tracking: 0.008em;
   color-scheme: dark;
 }
 
@@ -83,7 +81,7 @@ html {
 
 body {
   margin: 0;
-  padding: 3.5rem 1.4rem 5rem;
+  padding: 2.5rem 1.35rem 4rem;
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
@@ -100,7 +98,7 @@ body {
 main,
 .site-header,
 .site-footer {
-  max-width: 64ch;
+  max-width: 60ch;
   margin-left: auto;
   margin-right: auto;
 }
@@ -111,8 +109,8 @@ main,
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  margin-bottom: 2.5rem;
-  padding-bottom: 0.9rem;
+  margin-bottom: 2rem;
+  padding-bottom: 0.8rem;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -182,30 +180,30 @@ h1, h2, h3, h4 {
   font-optical-sizing: auto;
   line-height: 1.25;
   letter-spacing: -0.015em;
-  margin: 2.1rem 0 0.75rem;
+  margin: 1.85rem 0 0.65rem;
 }
 
 h1 {
-  font-size: 1.75rem;
+  font-size: 1.7rem;
   margin-top: 0;
 }
 
 h2 {
-  font-size: 1.35rem;
+  font-size: 1.32rem;
 }
 
 h3 {
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-style: italic;
 }
 
 p {
-  margin: 0 0 1.25rem;
+  margin: 0 0 1.05rem;
 }
 
 ul, ol {
-  margin: 0 0 1.3rem;
-  padding-left: 1.4rem;
+  margin: 0 0 1.15rem;
+  padding-left: 1.35rem;
 }
 
 li {
@@ -252,7 +250,7 @@ hr,
 .section-rule {
   border: none;
   border-top: 1px solid var(--rule);
-  margin: 1.75rem 0;
+  margin: 1.45rem 0;
 }
 
 /* --- 5. Home: About Me, Plain Links (Reading & Projects), Post List --- */
@@ -449,8 +447,8 @@ figure.media-wide {
 
 /* --- 9. Footer --- */
 .site-footer {
-  margin-top: 4rem;
-  padding-top: 1.15rem;
+  margin-top: 3.25rem;
+  padding-top: 1.1rem;
   border-top: 1px solid var(--rule);
   color: var(--muted);
   font-family: var(--font-mono);
@@ -464,13 +462,23 @@ figure.media-wide {
 /* --- 10. Mobile & Small Screens --- */
 @media (max-width: 600px) {
   body {
-    padding: 2.25rem 1.15rem 4rem;
+    padding: 1.75rem 1.1rem 3.5rem;
+    font-size: 1rem;
+    line-height: 1.58;
+  }
+
+  .site-header {
+    margin-bottom: 1.65rem;
+  }
+
+  .theme-toggle {
+    padding: 0.35rem;
   }
 
   .post-list li {
     flex-direction: column;
     gap: 0.1rem;
-    margin-bottom: 1.15rem;
+    margin-bottom: 1rem;
   }
 
   figure.media-left,
